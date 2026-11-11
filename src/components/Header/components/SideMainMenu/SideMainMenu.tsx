@@ -1,5 +1,5 @@
 import { Colors } from '../../../../constants/Colors.ts';
-import { Button, Offcanvas } from 'react-bootstrap';
+import { Badge, Button, Offcanvas } from 'react-bootstrap';
 import Icon from '../../../common/Icon.tsx';
 import { useUser } from '../../../../hooks/useUser.ts';
 import { ROLE_BUREAU, ROLE_OUVREUR } from '../../../../constants/Roles.ts';
@@ -93,6 +93,19 @@ export default function SideMainMenu({ show, onHide, onClickItem }: Props) {
                 Saisir le comptage :<br /> {printGameDay(today)}
               </Button>
             )}
+        </div>
+        <hr />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <Button
+            variant="secondary"
+            style={MenuItemStyles}
+            onClick={() => onClickItem('surveys')}
+          >
+            <Icon icon="key" iconSize={30} /> Sondages
+            <Badge bg={'primary'} pill>
+              {10}
+            </Badge>
+          </Button>
         </div>
         <hr />
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
