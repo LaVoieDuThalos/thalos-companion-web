@@ -5,14 +5,11 @@ import type { Activity } from '../model/Activity';
 import type { AgendaEvent, EventSubscription } from '../model/AgendaEvent';
 import type { DayCounts } from '../model/Counting';
 import type { OpenCloseRoom, Room } from '../model/Room';
-import type {
-  RoomKey,
-  RoomKeyHistory,
-  RoomKeyHistoryEntry,
-} from '../model/RoomKey';
+import type { RoomKey, RoomKeyHistory, RoomKeyHistoryEntry, } from '../model/RoomKey';
 import type { User } from '../model/User';
 import { fromActivityId, fromGameDayId, fromRoomId } from '../utils/Utils';
 import type { ApiService } from './Api';
+import type { Survey } from '../model/Survey.ts';
 
 const baseUrl = 'http://localhost:3000';
 
@@ -216,7 +213,10 @@ class MockServerApi implements ApiService {
     return Promise.resolve(null);
   }
 
-  findOpenCloseConfigurationOfMonth(fullYear: number, month: number):Promise<OpenCloseRoom[]> {
+  findOpenCloseConfigurationOfMonth(
+    fullYear: number,
+    month: number
+  ): Promise<OpenCloseRoom[]> {
     console.log('findOpenCloseConfigurationOfMonth', fullYear, month);
     return Promise.resolve([]);
   }
@@ -250,6 +250,24 @@ class MockServerApi implements ApiService {
     status: string
   ): Promise<void> {
     console.log('updateSubscriptionStatus', sub, status);
+    return Promise.resolve();
+  }
+
+  findAllSurveys(): Promise<Survey[]> {
+    return Promise.resolve([]);
+  }
+
+  findSurveyById(id: string): Promise<Survey | null> {
+    console.log('findSurveyById()', id);
+    return Promise.resolve(null);
+  }
+
+  updateSurvey(survey: Survey): Promise<Survey> {
+    return Promise.resolve(survey);
+  }
+
+  deleteSurvey(surveyId: string): Promise<void> {
+    console.log('deleteSurvey()', surveyId);
     return Promise.resolve();
   }
 }

@@ -16,7 +16,7 @@ export function hasError(
   errors: ValidationErrors | undefined,
   error: string
 ): boolean {
-  return !!errors && errors && errors[error];
+  return !!errors && errors[error];
 }
 
 export function isFormValid(errors: ValidationErrors): boolean {

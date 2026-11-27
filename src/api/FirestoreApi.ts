@@ -25,10 +25,12 @@ import {
   mapAgendaEventToDto,
   mapDtoToAgendaEvent,
   mapDtoToRoomKey,
+  mapDtoToSurvey,
   mapDtoToUser,
 } from './Mappers';
 
 import { FirebaseDb } from '../../firebaseConfig';
+import type { Survey } from '../model/Survey.ts';
 
 const Collections = {
   USERS: 'users',
@@ -38,6 +40,7 @@ const Collections = {
   COUNTINGS: 'countings',
   DAYS: 'days',
   SUBSCRIPTIONS: 'event-subscriptions',
+  SURVEYS: 'surveys',
 };
 
 // Backend
@@ -369,6 +372,58 @@ class FirestoreApi implements ApiService {
       ...sub,
       status,
     });
+  }
+
+  /* Gestion des sondages *****************************************************/
+  async findAllSurveys(): Promise<Survey[]> {
+    console.log('findAllSurveys()');
+    const results = await getDocs(collection(FirebaseDb, Collections.SURVEYS));
+    return results.docs.map((doc) => mapDtoToSurvey(doc.id, doc.data()));
+  }
+
+  async findSurveyById(id: string): Promise<Survey | null> {
+    console.log('findSurveyById()', id);
+    const res = await getDoc(doc(FirebaseDb, Collections.SURVEYS, id));
+    return res.data()
+      ? ({
+          ...res.data(),
+          id: res.id,
+        } as Survey)
+      : null;
+  }
+
+  async updateSurvey(survey: Survey): Promise<Survey> {
+    console.log('updateSurvey()', survey);
+
+    let surveyId = undefined;
+    if (survey.id) {
+      // update
+      await setDoc(doc(FirebaseDb, Collections.SURVEYS, survey.id), survey);
+      surveyId = survey.id;
+    } else {
+      // add
+      const res = await addDoc(
+        collection(FirebaseDb, Collections.SURVEYS),
+        survey
+      );
+      surveyId = res.id;
+    }
+
+    if (surveyId === undefined) {
+      return Promise.reject('No surveyId found');
+    }
+
+    const newSurvey = await this.findSurveyById(surveyId);
+    if (newSurvey != null) {
+      return Promise.resolve(newSurvey);
+    } else {
+      return Promise.reject('No survey found with id : ' + surveyId);
+    }
+  }
+
+  deleteSurvey(surveyId: string): Promise<void> {
+    console.log('deleteSurvey()', surveyId);
+    return deleteDoc(doc(FirebaseDb, Collections.SURVEYS, surveyId));
   }
 }
 

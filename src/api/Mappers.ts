@@ -5,6 +5,7 @@ import type { AgendaEvent } from '../model/AgendaEvent';
 import type { RoomKey } from '../model/RoomKey';
 import type { User } from '../model/User';
 import { fromActivityId, fromGameDayId, fromRoomId } from '../utils/Utils';
+import type { Survey } from '../model/Survey.ts';
 
 export const mapDtoToAgendaEvent = (
   id: string,
@@ -42,6 +43,7 @@ export const mapAgendaEventToDto = (
     startTime: json.startTime,
     endTime: json.endTime,
     discordChannel: json.discordChannel,
+    linkedSurveyId: json.linkedSurveyId,
     img: json.img,
     privacy: json.privacy,
     withSubscriptions: json.withSubscriptions,
@@ -62,4 +64,11 @@ export const mapDtoToRoomKey = (id: string, json: any): RoomKey => {
     ...json,
     id,
   } as RoomKey;
+};
+
+export const mapDtoToSurvey = (id: string, json: any): Survey => {
+  return {
+    ...json,
+    id,
+  } as Survey;
 };

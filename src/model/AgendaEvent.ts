@@ -53,6 +53,7 @@ export interface AgendaEvent {
   maxSubscriptions?: number;
   subscriptionMode?: EventSubscriptionModes;
   privacy?: EventPrivacy;
+  linkedSurveyId?: string;
 }
 
 export interface AgendaEventDraft extends Omit<AgendaEvent, 'day' | 'room'> {

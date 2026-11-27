@@ -22,6 +22,7 @@ import Icon from '../../common/Icon';
 import NumberInput from '../../common/NumberInput/NumberInput';
 import RichEditor from '../../common/RichEditor/RichEditor';
 import './EventForm.scss';
+import type { Survey } from '../../../model/Survey.ts';
 
 type Event = { target: { value: string } };
 
@@ -47,6 +48,7 @@ function buildTables(room: Room | null, availableTables: number): number[] {
 
 type Props = CustomFormProps<FormData> & {
   availableTables: TablesAvailables;
+  surveys?: Survey[];
 };
 
 const isUnusualSchedule = (dayId: string, hour: number) => {
@@ -62,6 +64,7 @@ export default function EventForm({
   errors,
   formData,
   availableTables,
+  surveys,
 }: Props) {
   const [showMoreInfos, setShowMoreInfos] = useState(
     formData.img !== '' ||
@@ -523,6 +526,26 @@ export default function EventForm({
               {EVENT_SUBSCRIPTION_MODES.map((mode) => (
                 <option key={mode.id} value={mode.id}>
                   {mode.label}
+                </option>
+              ))}
+            </Form.Select>
+          </Form.Group>
+        ) : null}
+
+        {/* Sondages associés ------------------------------------------------------- */}
+        {formData.withSubscriptions ? (
+          <Form.Group className="mb-3" controlId="eventForm.DescriptionInput">
+            <Form.Label>Associer un sondage</Form.Label>
+            <Form.Select
+              size="lg"
+              value={formData.linkedSurveyId}
+              disabled={disabled}
+              onChange={(e) => updateForm('linkedSurveyId', e)}
+            >
+              <option>-</option>
+              {surveys?.map((survey) => (
+                <option key={survey.id} value={survey.id}>
+                  {survey.title} (crée par {survey.creator?.name})
                 </option>
               ))}
             </Form.Select>

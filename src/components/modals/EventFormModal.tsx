@@ -47,6 +47,8 @@ import EventCreateWizard from '../EventCreateWizard/EventCreateWizard';
 import EventForm from '../forms/EventForm/EventForm';
 import { Globals } from '../../constants/Globals';
 import type { GameDay } from '../../model/GameDay';
+import type { Survey } from '../../model/Survey.ts';
+import { surveyService } from '../../services/SurveyService.ts';
 
 export type FormData = {
   id?: string;
@@ -72,6 +74,7 @@ export type FormData = {
   subscriptions?: EventSubscription[];
   subscriptionMode?: string;
   privacy?: string;
+  linkedSurveyId?: string;
 };
 
 type Props = ModalPageProps & {
@@ -219,6 +222,7 @@ export default function EventFormModal({
   const [availablesTables, setAvailablesTables] = useState<TablesAvailables>(
     {}
   );
+  const [surveys, setSurveys] = useState<Survey[]>([]);
 
   const { user } = useUser();
   const alerts = useAlert();
@@ -296,6 +300,8 @@ export default function EventFormModal({
     ) {
       updateAvailablesTablesByRooms(formData);
     }
+
+    surveyService.findAllSurveys().then((surveys) => setSurveys(surveys));
   }, [formData, formState.submitted]);
 
   const ACTIONS: ModalAction[] = [
@@ -400,6 +406,7 @@ export default function EventFormModal({
             <EventForm
               formData={formData}
               availableTables={availablesTables}
+              surveys={surveys}
               errors={errors}
               state={formState}
               onChange={(formData, field) => {

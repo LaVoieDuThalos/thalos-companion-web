@@ -9,6 +9,7 @@ import type {
 import type { User } from '../model/User';
 import { firestoreApi } from './FirestoreApi';
 import { mockServerApi } from './MockServerApi';
+import type { Survey } from '../model/Survey.ts';
 
 // Interface avec le backend (Firestore ou autre)
 export interface ApiService {
@@ -61,6 +62,12 @@ export interface ApiService {
     sub: EventSubscription,
     status: string
   ) => Promise<void>;
+
+  /* Sondages *****************************************************************/
+  findAllSurveys: () => Promise<Survey[]>;
+  findSurveyById: (id: string) => Promise<Survey | null>;
+  updateSurvey: (survey: Survey) => Promise<Survey>;
+  deleteSurvey: (surveyId: string) => Promise<void>;
 }
 
 const apiMode = import.meta.env.VITE_API || 'firebase';

@@ -9,7 +9,7 @@ export interface Survey {
   };
   creationDate: string;
   answers: SurveyAnswer[];
-  mode: string;
+  mode: SurveyMode;
 }
 
 export interface SurveyAnswer {
