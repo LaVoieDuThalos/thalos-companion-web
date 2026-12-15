@@ -58,7 +58,9 @@ export class AgendaService {
     return this.sortEvents(events);
   }
 
-  async findAllEventsWithSurvey(surveyId = undefined): Promise<AgendaEvent[]> {
+  async findAllEventsWithSurvey(
+    surveyId: string | undefined
+  ): Promise<AgendaEvent[]> {
     return this.api.findAllEventsWithSurvey(surveyId);
   }
 

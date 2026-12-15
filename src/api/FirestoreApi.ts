@@ -14,20 +14,10 @@ import {
 import type { AgendaEvent, EventSubscription } from '../model/AgendaEvent';
 import type { DayCounts } from '../model/Counting';
 import type { OpenCloseRoom } from '../model/Room';
-import type {
-  RoomKey,
-  RoomKeyHistory,
-  RoomKeyHistoryEntry,
-} from '../model/RoomKey';
+import type { RoomKey, RoomKeyHistory, RoomKeyHistoryEntry, } from '../model/RoomKey';
 import type { User } from '../model/User';
 import type { ApiService } from './Api';
-import {
-  mapAgendaEventToDto,
-  mapDtoToAgendaEvent,
-  mapDtoToRoomKey,
-  mapDtoToSurvey,
-  mapDtoToUser,
-} from './Mappers';
+import { mapAgendaEventToDto, mapDtoToAgendaEvent, mapDtoToRoomKey, mapDtoToSurvey, mapDtoToUser, } from './Mappers';
 
 import { FirebaseDb } from '../../firebaseConfig';
 import type { Survey, SurveyAnswer } from '../model/Survey.ts';
@@ -185,7 +175,9 @@ class FirestoreApi implements ApiService {
     return results.docs.map((doc) => mapDtoToAgendaEvent(doc.id, doc.data()));
   }
 
-  async findAllEventsWithSurvey(surveyId = undefined): Promise<AgendaEvent[]> {
+  async findAllEventsWithSurvey(
+    surveyId: string | undefined
+  ): Promise<AgendaEvent[]> {
     console.log('findAllEventsWithSurvey()', surveyId);
     let q = undefined;
     if (surveyId) {
