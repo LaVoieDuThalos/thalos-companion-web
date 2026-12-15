@@ -1,5 +1,5 @@
 import { Colors } from '../../../../constants/Colors.ts';
-import { Badge, Button, Offcanvas } from 'react-bootstrap';
+import { Button, Offcanvas } from 'react-bootstrap';
 import Icon from '../../../common/Icon.tsx';
 import { useUser } from '../../../../hooks/useUser.ts';
 import { ROLE_BUREAU, ROLE_OUVREUR } from '../../../../constants/Roles.ts';
@@ -101,10 +101,7 @@ export default function SideMainMenu({ show, onHide, onClickItem }: Props) {
             style={MenuItemStyles}
             onClick={() => onClickItem('surveys')}
           >
-            <Icon icon="key" iconSize={30} /> Sondages
-            <Badge bg={'primary'} pill>
-              {10}
-            </Badge>
+            <Icon icon="forum" iconSize={30} /> Sondages
           </Button>
         </div>
         <hr />

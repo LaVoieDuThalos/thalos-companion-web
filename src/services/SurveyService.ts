@@ -12,6 +12,10 @@ export class SurveyService {
     return this.api.findAllSurveys();
   }
 
+  async findSurveyById(surveyId: string): Promise<Survey> {
+    return await this.api.findSurveyById(surveyId);
+  }
+
   saveSurvey(survey: Survey): Promise<Survey> {
     return this.api.updateSurvey(survey);
   }

@@ -58,6 +58,10 @@ export class AgendaService {
     return this.sortEvents(events);
   }
 
+  async findAllEventsWithSurvey(surveyId = undefined): Promise<AgendaEvent[]> {
+    return this.api.findAllEventsWithSurvey(surveyId);
+  }
+
   saveEvent(event: Partial<AgendaEvent>): Promise<AgendaEvent> {
     const day = fromGameDayId(event.dayId);
     if (day === null || !event?.durationInMinutes) {

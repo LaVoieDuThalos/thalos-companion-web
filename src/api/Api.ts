@@ -9,7 +9,7 @@ import type {
 import type { User } from '../model/User';
 import { firestoreApi } from './FirestoreApi';
 import { mockServerApi } from './MockServerApi';
-import type { Survey } from '../model/Survey.ts';
+import type { Survey, SurveyAnswer } from '../model/Survey.ts';
 
 // Interface avec le backend (Firestore ou autre)
 export interface ApiService {
@@ -28,6 +28,9 @@ export interface ApiService {
     roomId: string
   ) => Promise<AgendaEvent[]>;
   findAllEvents: (from: string | undefined) => Promise<AgendaEvent[]>;
+  findAllEventsWithSurvey: (
+    surveyId: string | undefined
+  ) => Promise<AgendaEvent[]>;
   saveEvent: (event: Partial<AgendaEvent>) => Promise<AgendaEvent>;
   updateEvent: (event: Partial<AgendaEvent>) => Promise<AgendaEvent>;
   deleteEvent: (eventId: string) => Promise<void>;
@@ -65,7 +68,8 @@ export interface ApiService {
 
   /* Sondages *****************************************************************/
   findAllSurveys: () => Promise<Survey[]>;
-  findSurveyById: (id: string) => Promise<Survey | null>;
+  findSurveyById: (id: string) => Promise<Survey>;
+  findAnswersOfSurvey: (surveyId: string) => Promise<SurveyAnswer[]>;
   updateSurvey: (survey: Survey) => Promise<Survey>;
   deleteSurvey: (surveyId: string) => Promise<void>;
 }

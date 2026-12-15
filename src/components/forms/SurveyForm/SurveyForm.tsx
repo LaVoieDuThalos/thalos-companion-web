@@ -31,7 +31,7 @@ export default function SurveyForm({
 
   const onAnswerChange = (index: number, newValue: string) => {
     formData.answers[index] = newValue;
-    onChange({ ...formData });
+    onChange({ ...formData }, 'answer');
   };
 
   return (
@@ -44,7 +44,7 @@ export default function SurveyForm({
           className="username"
           value={formData?.name || ''}
           onChange={(e) => {
-            onChange({ ...formData, name: e.target.value });
+            onChange({ ...formData, name: e.target.value }, 'username');
           }}
         />
         {state?.submitted && hasError(errors, 'titleIsEmpty') ? (
@@ -52,7 +52,7 @@ export default function SurveyForm({
         ) : null}
       </Form.Group>
 
-      <Form.Label>Propositions</Form.Label>
+      <Form.Label>Réponses</Form.Label>
 
       {answers.map((ans, i) => (
         <AnswerInput
@@ -61,7 +61,7 @@ export default function SurveyForm({
           onAnswerChange={onAnswerChange}
           onDelete={() => {
             formData.answers.splice(i, 1);
-            onChange({ ...formData });
+            onChange({ ...formData }, 'answer-' + i);
           }}
           onMoveUp={() => {
             if (i == 0) {
@@ -72,7 +72,7 @@ export default function SurveyForm({
             formData.answers[i - 1] = ans;
             formData.answers[i] = prev;
 
-            onChange({ ...formData });
+            onChange({ ...formData }, 'answer-' + i);
           }}
           onMoveDown={() => {
             if (i === formData.answers.length - 1) {
@@ -82,22 +82,22 @@ export default function SurveyForm({
             formData.answers[i + 1] = ans;
             formData.answers[i] = next;
 
-            onChange({ ...formData });
+            onChange({ ...formData }, 'answer-' + i);
           }}
         />
       ))}
 
       {state?.submitted && hasError(errors, 'noAnswer') ? (
-        <FormError error="Au moins 2 propositions obligatoires" />
+        <FormError error="Au moins 2 réponses obligatoires" />
       ) : null}
 
       <IconButton
         icon={'add'}
         onClick={() => {
           formData.answers.push('');
-          onChange({ ...formData });
+          onChange({ ...formData }, 'add-answer');
         }}
-        label={'Ajouter une proposition'}
+        label={'Ajouter une réponse'}
       />
     </>
   );
@@ -131,7 +131,7 @@ function AnswerInput({
       >
         <Form.Control
           type="text"
-          placeholder={'Proposition ' + id}
+          placeholder={'Réponse ...'}
           value={answer || ''}
           onChange={(e) => {
             onAnswerChange(id, e.target.value);

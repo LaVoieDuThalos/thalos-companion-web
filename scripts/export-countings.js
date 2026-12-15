@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: process.env.VITE_FIRESTORE_APP_ID,
 };
 
-const SEP = ';';
+const SEP = ',';
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);

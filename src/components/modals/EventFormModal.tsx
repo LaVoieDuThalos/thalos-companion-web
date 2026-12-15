@@ -243,6 +243,9 @@ export default function EventFormModal({
         ...formData,
         roomId: isDraft ? ROOM_NON_DEFINIE.id : formData.roomId,
         tables: isDraft ? 0 : formData.tables,
+        linkedSurveyId: !formData.withSubscriptions
+          ? ''
+          : formData.linkedSurveyId || '',
         withSubscriptions:
           formData.withSubscriptions !== undefined &&
           formData.withSubscriptions,

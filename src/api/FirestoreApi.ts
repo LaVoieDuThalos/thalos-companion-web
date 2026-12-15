@@ -30,7 +30,7 @@ import {
 } from './Mappers';
 
 import { FirebaseDb } from '../../firebaseConfig';
-import type { Survey } from '../model/Survey.ts';
+import type { Survey, SurveyAnswer } from '../model/Survey.ts';
 
 const Collections = {
   USERS: 'users',
@@ -183,6 +183,25 @@ class FirestoreApi implements ApiService {
       results = await getDocs(collection(FirebaseDb, Collections.EVENTS));
     }
     return results.docs.map((doc) => mapDtoToAgendaEvent(doc.id, doc.data()));
+  }
+
+  async findAllEventsWithSurvey(surveyId = undefined): Promise<AgendaEvent[]> {
+    console.log('findAllEventsWithSurvey()', surveyId);
+    let q = undefined;
+    if (surveyId) {
+      q = query(
+        collection(FirebaseDb, Collections.EVENTS),
+        where('linkedSurveyId', '==', surveyId)
+      );
+    } else {
+      q = query(
+        collection(FirebaseDb, Collections.EVENTS),
+        where('linkedSurveyId', '!=', '')
+      );
+    }
+    return (await getDocs(q)).docs.map((doc) =>
+      mapDtoToAgendaEvent(doc.id, doc.data())
+    );
   }
 
   // Enregistre un event et le retourne avec son nouvel identifiant s'il a été crée
@@ -381,7 +400,7 @@ class FirestoreApi implements ApiService {
     return results.docs.map((doc) => mapDtoToSurvey(doc.id, doc.data()));
   }
 
-  async findSurveyById(id: string): Promise<Survey | null> {
+  async findSurveyById(id: string): Promise<Survey> {
     console.log('findSurveyById()', id);
     const res = await getDoc(doc(FirebaseDb, Collections.SURVEYS, id));
     return res.data()
@@ -389,7 +408,28 @@ class FirestoreApi implements ApiService {
           ...res.data(),
           id: res.id,
         } as Survey)
-      : null;
+      : Promise.reject('No survey found with id ' + id);
+  }
+
+  async findAnswersOfSurvey(surveyId: string): Promise<SurveyAnswer[]> {
+    console.log('findAnswersOfSurvey()', surveyId);
+    const q = query(
+      collection(FirebaseDb, Collections.SUBSCRIPTIONS),
+      where('surveysAnswers.surveyId', '==', surveyId)
+    );
+    const snap = await getDocs(q);
+    const answers = snap.docs
+      .map((doc) => doc.data())
+      .map((data) => ({
+        answers: data.surveyAnswers.answers,
+        answerer: {
+          ...data.user,
+        },
+      }));
+
+    console.log('Answerers => ', answers);
+
+    return Promise.resolve([]);
   }
 
   async updateSurvey(survey: Survey): Promise<Survey> {

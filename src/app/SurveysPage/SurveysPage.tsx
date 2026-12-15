@@ -1,11 +1,11 @@
 import './SurveysPage.scss';
 import { useContext, useEffect, useState } from 'react';
 import { Button } from 'react-bootstrap';
-import CustomCard from '../../components/common/CustomCard/CustomCard.tsx';
 import type { Survey } from '../../model/Survey.ts';
 import SurveyFormModal from '../../components/modals/SurveyFormModal/SurveyFormModal.tsx';
 import { surveyService } from '../../services/SurveyService.ts';
 import { AlertActions, AlertContext } from '../../contexts/AlertsContext.tsx';
+import SurveyCard from './components/SurveyCard/SurveyCard.tsx';
 
 export default function SurveysPage() {
   const [surveys, setSurveys] = useState<Survey[]>([]);
@@ -63,26 +63,17 @@ export default function SurveysPage() {
       >
         Créer un nouveau sondage
       </Button>
+      <hr />
       <div className="surveysList">
         {surveys.map((survey) => (
-          <CustomCard key={survey.id}>
-            SURVEY {survey.id} - {survey.title}
-            <Button
-              variant="primary"
-              onClick={() => {
-                setSurveyToEdit(survey);
-                setSurveyFormModalVisible(true);
-              }}
-            >
-              MODIFIER
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => confirmDeleteSurvey(survey)}
-            >
-              SUPPRIMER
-            </Button>
-          </CustomCard>
+          <SurveyCard
+            survey={survey}
+            onEdit={(survey) => {
+              setSurveyToEdit(survey);
+              setSurveyFormModalVisible(true);
+            }}
+            onDelete={() => confirmDeleteSurvey(survey)}
+          />
         ))}
       </div>
     </div>

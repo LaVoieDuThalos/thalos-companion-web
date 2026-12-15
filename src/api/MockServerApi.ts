@@ -9,7 +9,7 @@ import type { RoomKey, RoomKeyHistory, RoomKeyHistoryEntry, } from '../model/Roo
 import type { User } from '../model/User';
 import { fromActivityId, fromGameDayId, fromRoomId } from '../utils/Utils';
 import type { ApiService } from './Api';
-import type { Survey } from '../model/Survey.ts';
+import type { Survey, SurveyAnswer } from '../model/Survey.ts';
 
 const baseUrl = 'http://localhost:3000';
 
@@ -41,6 +41,13 @@ class MockServerApi implements ApiService {
   constructor(activities: Activity[], rooms: Room[]) {
     this.activities = activities;
     this.rooms = rooms;
+  }
+
+  findAllEventsWithSurvey(
+    surveyId: string | undefined
+  ): Promise<AgendaEvent[]> {
+    console.log('findAllEventsWithSurvey()', surveyId);
+    return Promise.resolve([]);
   }
 
   findUserById(userId: string): Promise<User | null> {
@@ -257,9 +264,14 @@ class MockServerApi implements ApiService {
     return Promise.resolve([]);
   }
 
-  findSurveyById(id: string): Promise<Survey | null> {
+  findSurveyById(id: string): Promise<Survey> {
     console.log('findSurveyById()', id);
-    return Promise.resolve(null);
+    return Promise.reject();
+  }
+
+  async findAnswersOfSurvey(surveyId: string): Promise<SurveyAnswer[]> {
+    console.log('findAnswersOfSurvey()', surveyId);
+    return Promise.resolve([]);
   }
 
   updateSurvey(survey: Survey): Promise<Survey> {

@@ -29,6 +29,9 @@ import Icon from '../common/Icon.tsx';
 import { EVENEMENT, EVENEMENT_CASTAGORA } from '../../constants/Activities.ts';
 
 import CalendarFormatSelectModal from '../modals/CalendarFormatSelectModal/CalendarFormatSelectModal.tsx';
+import SurveyResults from './components/SurveyResults/SurveyResult.tsx';
+import { surveyService } from '../../services/SurveyService.ts';
+import type { Survey } from '../../model/Survey.ts';
 
 export type Options = {
   hideDate?: boolean;
@@ -95,14 +98,22 @@ export default function AgendaEventCard({
     );
   };
 
+  const [refresh, setRefresh] = useState('');
   const [subscriptions, setSubscriptions] = useState<EventSubscription[]>([]);
+  const [eventSurvey, setEventSurvey] = useState<Survey | null>(null);
+
   useEffect(() => {
     if (event.withSubscriptions) {
       subscriptionService
         .findAllSubscriptionsOfEvent(event)
         .then((subs) => setSubscriptions(subs));
     }
-  }, []);
+    if (event.linkedSurveyId) {
+      surveyService
+        .findSurveyById(event.linkedSurveyId)
+        .then((survey) => setEventSurvey(survey));
+    }
+  }, [refresh]);
 
   const [showCalendarModal, setShowCalendarModal] = useState(false);
 
@@ -331,7 +342,18 @@ export default function AgendaEventCard({
       ) : null}
 
       {complete && event.withSubscriptions && (
-        <EventSubscriptions event={event} />
+        <EventSubscriptions
+          event={event}
+          subscriptions={subscriptions}
+          onChange={() => setRefresh(new Date().toISOString())}
+        />
+      )}
+
+      {complete && eventSurvey && (
+        <>
+          <hr />
+          <SurveyResults survey={eventSurvey} subscriptions={subscriptions} />
+        </>
       )}
 
       {showButtons ? (
