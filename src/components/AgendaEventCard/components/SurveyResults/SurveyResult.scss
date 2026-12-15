@@ -1,0 +1,15 @@
+.survey-title {
+  font-size: 2vh;
+  display: flex;
+  flex-direction: row;
+  font-weight: bolder;
+  gap: 5px;
+  padding: 10px 10px;
+}
+
+.survey-answer {
+  border-radius: 10px;
+  border: solid 1px forestgreen;
+  padding: 0px 5px;
+  color: forestgreen;
+}

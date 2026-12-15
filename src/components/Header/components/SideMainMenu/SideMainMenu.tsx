@@ -96,6 +96,16 @@ export default function SideMainMenu({ show, onHide, onClickItem }: Props) {
         </div>
         <hr />
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <Button
+            variant="secondary"
+            style={MenuItemStyles}
+            onClick={() => onClickItem('surveys')}
+          >
+            <Icon icon="forum" iconSize={30} /> Sondages
+          </Button>
+        </div>
+        <hr />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {isOuvreur && (
             <>
               <Button

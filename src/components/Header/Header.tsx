@@ -78,6 +78,9 @@ export default function Header() {
             case 'open-close-procedure':
               setOpenCloseChecklistsModalVisible(true);
               break;
+            case 'surveys':
+              navigate('/surveys');
+              break;
             default:
           }
           setShow(false);

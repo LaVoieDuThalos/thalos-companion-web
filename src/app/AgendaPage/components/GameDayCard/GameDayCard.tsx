@@ -10,6 +10,7 @@ import { printGameDay } from '../../../../utils/Utils.ts';
 import type { OpenCloseRoom } from '../../../../model/Room.ts';
 import { Colors } from '../../../../constants/Colors.ts';
 import Label from '../../../../components/common/Label.tsx';
+import EventRow from '../../../../components/EventRow/EventRow.tsx';
 
 type Props = CardProps & {
   day: GameDay;
@@ -47,22 +48,7 @@ export default function GameDayCard({ day, events, openClose }: Props) {
         {!events || events.length === 0 ? (
           <span style={{}}>Aucun évènement prévu</span>
         ) : null}
-        {events &&
-          events.map((e) => (
-            <div
-              className={`event event-${e.activity?.id}`}
-              key={e.id}
-              style={{
-                backgroundColor: e.activity?.style.backgroundColor,
-                color: e.activity?.style.color,
-              }}
-            >
-              <span className="event-start">{e.start}</span> -{' '}
-              <span className="event-room">[{e.room?.name}]</span> -{' '}
-              <span className="event-activity">{e.activity?.name}</span> :{' '}
-              <span className="event-title">{e.title}</span>
-            </div>
-          ))}
+        {events && events.map((e) => <EventRow event={e} />)}
       </div>
     </CustomCard>
   );

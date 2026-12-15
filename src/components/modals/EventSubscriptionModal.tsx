@@ -1,11 +1,21 @@
 import ModalPage, { type ModalAction } from '../common/ModalPage/ModalPage.tsx';
 import type { AgendaEvent } from '../../model/AgendaEvent.ts';
 import { Alert, Form, type ModalProps } from 'react-bootstrap';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import type { Survey } from '../../model/Survey.ts';
+import { surveyService } from '../../services/SurveyService.ts';
+import Icon from '../common/Icon.tsx';
+
+export type SurveyAnswer = {
+  surveyId: string;
+  surveyTitle: string;
+  answers: string[];
+};
 
 type FormResult = {
   name: string;
   withTable40k?: boolean;
+  surveysAnswers?: SurveyAnswer[];
 };
 
 type Props = ModalProps & {
@@ -30,6 +40,17 @@ export default function EventSubscriptionModal({
   const [subscriptionWithTable40k, setSubscriptionWithTable40k] =
     useState<boolean>(!!withTable40k);
 
+  const [survey, setSurvey] = useState<Survey | null>(null);
+  const [answers, setAnswers] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (event.linkedSurveyId) {
+      surveyService
+        .findSurveyById(event.linkedSurveyId)
+        .then((survey) => setSurvey(survey));
+    }
+  }, []);
+
   const ACTIONS: ModalAction[] = [
     {
       name: 'cancel',
@@ -51,6 +72,15 @@ export default function EventSubscriptionModal({
           onSuccess({
             name: subscriptionName,
             withTable40k: subscriptionWithTable40k,
+            surveysAnswers: survey
+              ? [
+                  {
+                    surveyId: survey.id,
+                    surveyTitle: survey.title,
+                    answers: [...answers],
+                  },
+                ]
+              : [],
           });
         }
       },
@@ -95,6 +125,40 @@ export default function EventSubscriptionModal({
             label="J'ai besoin d'emprunter une table de l'association"
             onChange={(e) => setSubscriptionWithTable40k(e.target.checked)}
           />
+        </Form.Group>
+      )}
+
+      {survey && (
+        <Form.Group className="mb-3" controlId="survey">
+          <Form.Label
+            style={{ display: 'flex', flexDirection: 'row', gap: '3px' }}
+          >
+            <Icon icon="forum" iconSize={20} />
+            <span>{survey.title}</span>
+          </Form.Label>
+
+          {survey.answers.map((answer) => (
+            <Form.Check
+              id={`answer-${answer.id}`}
+              name={`answer-${answer.id}`}
+              className=""
+              key={answer.id}
+              type="checkbox"
+              checked={answers.includes(answer.id)}
+              label={answer.label}
+              onChange={(e) => {
+                if (e.target.checked) {
+                  setAnswers((prev) => [...prev, answer.id]);
+                } else {
+                  const index = answers.indexOf(answer.id);
+                  if (index >= 0) {
+                    answers.splice(index, 1);
+                    setAnswers(() => [...answers]);
+                  }
+                }
+              }}
+            />
+          ))}
         </Form.Group>
       )}
     </ModalPage>

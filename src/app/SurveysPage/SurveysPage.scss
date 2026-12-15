@@ -1,0 +1,16 @@
+.surveys {
+  background-color: whitesmoke;
+
+  .surveysList {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    .survey-linked-event {
+      display: flex;
+      flex-direction: row;
+      gap: 2px;
+      background-color: #7f8c8d;
+    }
+  }
+}

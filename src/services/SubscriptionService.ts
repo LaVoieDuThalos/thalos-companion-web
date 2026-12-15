@@ -56,6 +56,7 @@ export class SubscriptionService {
           },
           name: subscriptionData.name,
           withTable40k: subscriptionData.withTable40k,
+          surveysAnswers: subscriptionData.surveysAnswers,
           eventId: event.id,
           subscribedAt: new Date().toISOString(),
           status: status,

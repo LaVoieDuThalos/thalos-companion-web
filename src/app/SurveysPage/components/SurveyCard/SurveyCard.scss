@@ -1,0 +1,16 @@
+.survey-card {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
+  margin: 5px 5px;
+
+  .survey-title {
+    font-size: 2vh;
+    flex-grow: 2;
+  }
+
+  .survey-title:hover {
+    cursor: pointer;
+  }
+}

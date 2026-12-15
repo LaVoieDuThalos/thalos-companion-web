@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useState } from 'react';
 import { Alert } from 'react-bootstrap';
 import { Colors } from '../../../../constants/Colors.ts';
 import {
@@ -26,29 +26,26 @@ import EventSubscriptionModal from '../../../modals/EventSubscriptionModal.tsx';
 
 type Props = {
   event: AgendaEvent;
+  subscriptions: EventSubscription[];
+  onChange: () => void;
 };
 
-export default function EventSubscriptions({ event }: Props) {
-  const [subscriptions, setSubscriptions] = useState<EventSubscription[]>([]);
-  const [refresh, setRefresh] = useState('');
+export default function EventSubscriptions({
+  event,
+  subscriptions,
+  onChange,
+}: Props) {
+  //const [subscriptions, setSubscriptions] = useState<EventSubscription[]>([]);
   const { user } = useUser();
-  const callRefresh = () => setRefresh(new Date().toISOString());
-
   const [showValidatedListInfos, setShowValidatedListInfos] = useState(false);
   const [showWaitingListInfos, setShowWaitingListInfos] = useState(false);
   const Alerts = useContext(AlertContext);
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
 
-  useEffect(() => {
-    subscriptionService.findAllSubscriptionsOfEvent(event).then((subs) => {
-      setSubscriptions(subs);
-    });
-  }, [event, refresh]);
-
   const subscribe = (results: EventSubscriptionData) => {
     setShowSubscriptionModal(false);
     subscriptionService.subscribe(user, results, event).then(() => {
-      callRefresh();
+      onChange();
     });
   };
   const unsubscribe = (subId: string, username: string) => {
@@ -60,7 +57,7 @@ export default function EventSubscriptions({ event }: Props) {
         AlertActions.OK(
           () =>
             subscriptionService.unsubscribe(subId).then(() => {
-              callRefresh();
+              onChange();
             }),
           'Désinscription'
         ),
@@ -70,7 +67,7 @@ export default function EventSubscriptions({ event }: Props) {
 
   const updateSubscription = (sub: EventSubscription, status: string) => {
     subscriptionService.updateSubscriptionStatus(sub, status).then(() => {
-      callRefresh();
+      onChange();
     });
   };
 

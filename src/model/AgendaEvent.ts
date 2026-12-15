@@ -10,7 +10,15 @@ export type LastModification = {
 
 export type EventSubscriptionStatus = 'validated' | 'cancelled' | 'waiting';
 
-export type EventSubscriptionData = { name?: string; withTable40k?: boolean };
+export type EventSubscriptionData = {
+  name?: string;
+  withTable40k?: boolean;
+  surveysAnswers?: {
+    surveyId: string;
+    surveyTitle: string;
+    answers: string[];
+  }[];
+};
 
 export type EventSubscription = {
   id: string;
@@ -20,6 +28,11 @@ export type EventSubscription = {
   withTable40k?: boolean;
   subscribedAt: string;
   status?: EventSubscriptionStatus;
+  surveysAnswers?: {
+    surveyId: string;
+    surveyTitle: string;
+    answers: string[];
+  }[];
 };
 
 export type EventSubscriptionModes = 'auto' | 'manual';
@@ -53,6 +66,7 @@ export interface AgendaEvent {
   maxSubscriptions?: number;
   subscriptionMode?: EventSubscriptionModes;
   privacy?: EventPrivacy;
+  linkedSurveyId?: string;
 }
 
 export interface AgendaEventDraft extends Omit<AgendaEvent, 'day' | 'room'> {
