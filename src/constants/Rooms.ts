@@ -107,6 +107,13 @@ export const PATIO: Room = {
   week: 'A',
 };
 
+export const ZONE_DU_BAR: Room = {
+  id: 'bar',
+  name: 'Castagora - Bar',
+  capacity: 2,
+  week: 'A',
+};
+
 export const ROOM_NON_DEFINIE = {
   id: '-',
   name: 'Salle non définie',
@@ -122,6 +129,7 @@ export const ROOMS: Room[] = [
   HALL,
   BUREAUX_CASTAGORA,
   PATIO,
+  ZONE_DU_BAR,
   GRANDE_SALLE,
   SALLE_JDR,
   SALLE_ANNEXE,

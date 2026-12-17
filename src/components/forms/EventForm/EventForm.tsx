@@ -349,6 +349,7 @@ export default function EventForm({
               <option>-</option>
               {ROOMS.filter(
                 (room) =>
+                  !room.closed &&
                   ((room.id !== SALLE_DU_LAC.id &&
                     room.id != HYPHEN_EMPTY_OPTION) ||
                     formData.activityId === EVENEMENT.id) &&
