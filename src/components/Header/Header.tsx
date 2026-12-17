@@ -8,7 +8,7 @@ import { AppContext } from '../../contexts/AppContext';
 import { useUser } from '../../hooks/useUser';
 import type { User } from '../../model/User';
 import { calendarService } from '../../services/CalendarService';
-import { printGameDay } from '../../utils/Utils';
+import { fromGameDayId, printGameDay } from '../../utils/Utils';
 import IconButton from '../common/IconButton/IconButton';
 import CountingFormModal from '../modals/CountingFormModal/CountingFormModal';
 import EventFormModal from '../modals/EventFormModal';
@@ -18,6 +18,7 @@ import NextOpenDateTime from './components/NextOpenDateTime/NextOpenDateTime';
 import OpenCloseRoomConfigModal from '../modals/OpenCloseRoomConfigModal/OpenCloseRoomConfigModal';
 import SideMainMenu from './components/SideMainMenu/SideMainMenu.tsx';
 import OpenCloseChecklistsModal from '../modals/OpenCloseChecklistsModal/OpenCloseChecklistsModal.tsx';
+import type { GameDay } from '../../model/GameDay.ts';
 
 export default function Header() {
   const appContext = useContext(AppContext);
@@ -29,6 +30,9 @@ export default function Header() {
     useState(false);
   const [openCloseChecklistsModalVisible, setOpenCloseChecklistsModalVisible] =
     useState(false);
+  const [nextOpenDateDayId, setNextOpenDateDayId] = useState<
+    string | undefined
+  >(undefined);
 
   const [show, setShow] = useState(false);
   const handleShow = () => setShow(true);
@@ -106,7 +110,10 @@ export default function Header() {
 
       <NextOpenDateTime
         clickable={hasRole(ROLE_OUVREUR)}
-        onClick={() => setOpenCloseModalVisible(true)}
+        onClick={(dayId) => {
+          setNextOpenDateDayId(dayId);
+          setOpenCloseModalVisible(true);
+        }}
       />
 
       {eventFormModalVisible ? (
@@ -140,9 +147,13 @@ export default function Header() {
         />
       ) : null}
 
-      {nextGameDay && hasRole(ROLE_OUVREUR) && openCloseModalVisible ? (
+      {nextOpenDateDayId && hasRole(ROLE_OUVREUR) && openCloseModalVisible ? (
         <OpenCloseRoomConfigModal
-          day={nextGameDay}
+          day={
+            nextOpenDateDayId
+              ? (fromGameDayId(nextOpenDateDayId)! as GameDay)
+              : nextGameDay
+          }
           show={openCloseModalVisible}
           onCancel={() => setOpenCloseModalVisible(false)}
           onSuccess={() => {

@@ -12,7 +12,7 @@ import { AppContext } from '../../../../contexts/AppContext';
 
 type Props = {
   clickable?: boolean;
-  onClick?: () => void;
+  onClick?: (dayId?: string) => void;
 };
 
 export default function NextOpenDateTime({ onClick, clickable }: Props) {
@@ -52,7 +52,6 @@ export default function NextOpenDateTime({ onClick, clickable }: Props) {
       {open && <span>La salle est ouverte !</span>}
       {!open && (
         <div
-          onClick={() => clickable && onClick?.()}
           className={clickable ? 'next-open-datetime-clickable' : undefined}
           style={{
             display: 'flex',
@@ -63,7 +62,9 @@ export default function NextOpenDateTime({ onClick, clickable }: Props) {
         >
           Prochaines ouvertures :{' '}
           {calendarService.now().date.getDay() != SATURDAY && (
-            <div>
+            <div
+              onClick={() => clickable && onClick?.(fridayOpenCloseRoom?.dayId)}
+            >
               <strong>
                 {today === fridayOpenCloseRoom?.dayId
                   ? "Aujourd'hui"
@@ -80,7 +81,9 @@ export default function NextOpenDateTime({ onClick, clickable }: Props) {
               )
             </div>
           )}
-          <div>
+          <div
+            onClick={() => clickable && onClick?.(saturdayOpenCloseRoom?.dayId)}
+          >
             <strong>
               {today === saturdayOpenCloseRoom?.dayId
                 ? "Aujourd'hui"
